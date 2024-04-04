@@ -8,7 +8,7 @@
 │  ├─ PR_occ_indic_preprocessing.md
 │  ├─ PR_update_eu_concern_list.md
 │  ├─ PR_upload_files.md
-│  └─ workflows
+│  └─ workflows => github actions yaml workflows
 │     ├─ get_griis_checklist.yaml
 │     ├─ get_muskrat_data.yaml
 │     ├─ management-prep.yaml
@@ -34,12 +34,12 @@
 │  │  ├─ scafold.txt
 │  │  └─ timeseries_taxonomic_info.tsv
 │  └─ output
-│     ├─ UAT_direct
+│     ├─ UAT_direct => files that are uploaded as is
 │     │  ├─ Lithobates_catesbeianus.csv
 │     │  ├─ Ondatra_zibethicus.csv
 │     │  ├─ Oxyura_jamaicensis.csv
 │     │  └─ translations.csv
-│     ├─ UAT_processing
+│     ├─ UAT_processing => files that are modified by the alienSpecies package
 │     │  ├─ Vespa_velutina_shape
 │     │  │  ├─ aantal_gemelde_nesten.geojson
 │     │  │  ├─ aantal_lente_nesten.csv
@@ -92,7 +92,7 @@
 │     ├─ muskrat_data.csv
 │     ├─ scafold.txt
 │     └─ taxa_introduced_in_BE_before_1950.tsv
-└─ src
+└─ src 
    ├─ 05_occurrence_indicators_preprocessing.Rmd
    ├─ build_docker_environment.Rmd
    ├─ connect_to_bucket.R
