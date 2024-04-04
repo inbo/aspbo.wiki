@@ -130,3 +130,14 @@ Exceptions on this rule are:
 * **upload_files_processing.yaml:** Triggers processing by functions of the [alienSpecies]() package whenever changes are pushed to **./data/output/UAT_processing/**<sup>1</sup>.
 
 _<sup>1</sup> If these changes are pushed to the `uat` - branch the data is uploaded to the UAT - bucket else if they are pushed to the `main` - branch the data is uploaded to the PROD - bucket._
+## data
+### input
+This folder contains static or rarely updated input files for data flows _currently empty_
+### interim
+This folder contains intermediate results of data flows mainly used for error flagging & checking 
+### output
+This folder contains final results of data flows ready for upload to the AWS buckets of the alien species portal.
+#### UAT_direct
+This folder contains the files that are uploaded as is to the buckets.
+#### UAT_processing
+This folder contains files that are processed by [alienSpecies]() functions.
