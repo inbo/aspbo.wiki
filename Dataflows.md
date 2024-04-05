@@ -14,3 +14,10 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 1. [automated] _if files in `./data/output/UAT_direct/` or `./data/output/UAT_processing/` are changed_ the resp. upload workflow are triggered and upload files to the `PROD - bucket`. 
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+
+# Workflows
+## Vespa velutina management
+### Schedule
+### Diagram
+![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/assets/158742062/d745382d-b184-4753-9da2-a8a0fbefad47)
+### Steps
