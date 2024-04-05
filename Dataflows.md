@@ -16,7 +16,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
 # Workflows
-## Vespa velutina management
+## [get_vespa_velutina_management](https://github.com/inbo/aspbo/blob/8-write-script-to-update-vespa-management-data/.github/workflows/get_vespa_velutina_management.yaml)
 ### Schedule
 ### Diagram
 ![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/assets/158742062/d745382d-b184-4753-9da2-a8a0fbefad47)
