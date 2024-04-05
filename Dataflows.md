@@ -1,3 +1,5 @@
+All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G1NwvxXZdCdrZJKOMSJwTsJ2IPBNc7Xz7_#%7B%22pageId%22%3A%22EEjlXOd4EzVHkLs7nJOk%22%7D)
+
 # Update alien species portal data - general
 ## Diagram
 ![upload_files drawio](https://github.com/inbo/aspbo/assets/16779320/6e682350-db4f-4d66-b140-ccc2fb570ed8)
