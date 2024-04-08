@@ -2,7 +2,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 # Update alien species portal data - general
 ## Diagram
-![upload_files drawio](https://github.com/inbo/aspbo/assets/16779320/11d887e6-bcf4-4c36-82be-b4ae6d6abb14)
+![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 
 ## Steps
 1. [automated] a schedule triggers a data update workflow
@@ -20,5 +20,5 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ## [Vespa velutina management](https://github.com/inbo/aspbo/blob/8-write-script-to-update-vespa-management-data/.github/workflows/get_vespa_velutina_management.yaml)
 ### Schedule
 ### Diagram
-![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/assets/158742062/d745382d-b184-4753-9da2-a8a0fbefad47)
+![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 ### Steps
