@@ -5,14 +5,14 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 
 ## Steps
-1. [automated] a schedule triggers a data update workflow
-1. [automated] _**condition:** if files on the workflow branch have changed;_ the data update workflow creates a pull request to the `uat` - branch 
+1. [automated] _**condition:** a CRON schedule was triggered ->_ a data update workflow is run using github actions.
+1. [automated] _**condition:** files on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
 1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
-1. [automated] _if files in `./data/output/UAT_direct/` or `./data/output/UAT_processing/` are changed_ the resp. upload workflow are triggered and upload files to the `UAT - bucket`. 
+1. [automated] _**condition:** files in `./data/output/UAT_direct/` or `./data/output/UAT_processing/` are changed ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
 1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
 1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
 1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
-1. [automated] _**condition:** if files in `./data/output/UAT_direct/` or `./data/output/UAT_processing/` on the `main` - branch have changed;_ the resp. upload workflow are triggered and upload files to the `PROD - bucket`. 
+1. [automated] _**condition:** files in `./data/output/UAT_direct/` or `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
