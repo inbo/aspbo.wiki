@@ -2,8 +2,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 # Update alien species portal data - general
 ## Diagram
-repo=drawio-github&path=diagram.png
-![upload_files drawio](http://jgraph.github.io/drawio-github/edit-diagram.html?path = inbo/aspbo/assets/16779320/f685a5e4-7bd7-4f8e-b111-aca09dc3e961)
+![upload_files drawio](https://github.com/inbo/aspbo/assets/16779320/11d887e6-bcf4-4c36-82be-b4ae6d6abb14)
 
 ## Steps
 1. [automated] a schedule triggers a data update workflow
