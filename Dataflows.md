@@ -2,7 +2,8 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 # Update alien species portal data - general
 ## Diagram
-![upload_files drawio](https://github.com/inbo/aspbo/assets/16779320/6e682350-db4f-4d66-b140-ccc2fb570ed8)
+![upload_files drawio](https://github.com/inbo/aspbo/assets/16779320/98b394df-320a-4f45-a66f-5e0d09a0ee55)
+
 ## Steps
 1. [automated] a schedule triggers a data update workflow
 1. [automated] the data update workflow creates a pull request to the `uat` - branch _if files are changed_
