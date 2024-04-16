@@ -1,15 +1,15 @@
 _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G1NwvxXZdCdrZJKOMSJwTsJ2IPBNc7Xz7_#%7B%22pageId%22%3A%22EEjlXOd4EzVHkLs7nJOk%22%7D)_
 
-# Update alien species portal data - general
-## Schedule
+## Update alien species portal data - general
+### Schedule
 **Conditional**. This workflow is triggered whenever files `./data/output/UAT_direct/` and/or `./data/output/UAT_processing/` are changed as a result of a pull request. Merging a pull request with the `uat` - branch triggers an upload to the UAT - bucket while merging the `uat` - branch with the `main` - branch triggers an upload to the PROD - bucket. The .yaml files of this workflow contain the `assume role` step, which determines the destination bucket and relevant credentials.
 
 **CAUTION: ONLY THE "UAT" - BRANCH SHOULD BE MERGED (after thorough review) WITH THE "MAIN" - BRANCH !!! **
 
-## [Diagram](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
+### [Diagram](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 ![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 
-## Steps
+### Steps
 1. [automated] _**condition:** a CRON schedule was triggered ->_ a data update workflow is run using github actions.
 1. [automated] _**condition:** files on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
 1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
@@ -21,7 +21,6 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
-# Data update workflows
 ## [Vespa velutina management](https://github.com/inbo/aspbo/blob/8-write-script-to-update-vespa-management-data/.github/workflows/get_vespa_velutina_management.yaml)
 ### Schedule
 ### Diagram
