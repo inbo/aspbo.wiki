@@ -148,8 +148,8 @@ This folder contains the .R scripts that are sourced by the .yaml files in the .
 * create_geojsons.R: used once to create required .geojson files.
 _note: scripts that are not discussed here are in the process of being (re)moved. _
 
-###tests
+### tests
 In the future, this folder will contain files and scripts related to testing parts of the code. Overall, these will be used to verify that all scripts are executed correctly and generate the expected output.
 
-###Vespa velutina management
+### Vespa velutina management
 This folder contains the .R and .Rmd scripts used in the Vespa velutina workflow.These files are directly or indirectly sourced by the get_vespa_velutina_management.yaml workflow. in the ./.github/workflows/ folder.
