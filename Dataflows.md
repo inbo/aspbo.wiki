@@ -6,7 +6,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 **CAUTION: ONLY THE "UAT" - BRANCH SHOULD BE MERGED (after thorough review) WITH THE "MAIN" - BRANCH !!! **
 ### [Diagram](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
-![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
+![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
 
 ### [Diagram](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 ![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
