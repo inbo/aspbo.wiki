@@ -143,9 +143,9 @@ This folder contains the files that are uploaded as is to the buckets.
 This folder contains files that are processed by [alienSpecies]() functions.
 
 ## src
-This folder contains the .R scripts that are sourced by the .yaml files in the ./.github/workflows folder as well as the .Rmd files that are sourced by these .R scripts. The scripts that are not sourced by the .yaml workflows include the following:
-* build_docker_environment.Rmd: used to test the alien species portal before merging pull requests with UAT.
-* create_geojsons.R: used once to create required .geojson files.
+This folder contains the .R and .Rmd scripts that are directly or indirectly sourced by the .yaml files in the ./.github/workflows folder. Other scripts include:
+* build_docker_environment.Rmd, which is used to test the alien species portal before merging pull requests with UAT.
+* create_geojsons.R, which is used once to create required .geojson files.
 
 _note: scripts that are not mentioned here are in the process of being (re)moved._
 
