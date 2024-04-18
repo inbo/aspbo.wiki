@@ -33,7 +33,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 ### Steps
 _Note that step numbers do not correspond to the numbers on the diagram._
-1. [automated] _**condition:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads data from GBIF and iAsset and processes them.
+1. [automated] _**Scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads data from GBIF and iAsset and processes them.
 1. [automated] _**condition:** files in the `./data/output/UAT_processing/Vespa_velutina_shape/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
 1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
 1. [automated] _**condition:** files in `./data/output/UAT_processing/Vespa_velutina_shape/` are changed ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
