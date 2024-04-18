@@ -30,7 +30,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 This workflow is triggered at 6am on every Monday. Specifically, _Vespa velutina_ data are imported anew from GBIF and iAsset, after which they are processed to yield the required outputs. Part of these files are then stored in the folder `./data/output/UAT_processing/Vespa_velutina_shape/`, which, in turn, triggers a pull request to merge these files with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads the files from the `./data/output/UAT_processing/Vespa_velutina_shape/` folder to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
 
 
-### Diagram
+### Detailed flows
 ![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 ### Steps
 _Note that step numbers do not correspond to the numbers on the diagram._
