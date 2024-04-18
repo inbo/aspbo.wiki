@@ -124,7 +124,7 @@
 ## .github
 This folder contains issue templates, pull request layouts used in github actions & github actions workflow files.
 ### workflows
-This folder contains `.yaml` github actions workflow files. Most of these files trigger sheduled data harvesting, cleaning and mapping workflows.
+This folder contains `.yaml` github actions workflow files. Most of these files trigger scheduled data harvesting, cleaning and mapping workflows.
 Exceptions on this rule are:
 * **upload_files_direct.yaml:** Uploads files _as is_ to the buckets whenever changes are pushed to **./data/output/UAT_direct/**<sup>1</sup>. 
 * **upload_files_processing.yaml:** Triggers processing by functions of the [alienSpecies]() package whenever changes are pushed to **./data/output/UAT_processing/**<sup>1</sup>.
@@ -132,7 +132,7 @@ Exceptions on this rule are:
 _<sup>1</sup> If these changes are pushed to the `uat` - branch the data is uploaded to the UAT - bucket else if they are pushed to the `main` - branch the data is uploaded to the PROD - bucket._
 ## data
 ### input
-This folder contains static or rarely updated input files for data flows _currently empty_
+This folder contains static or rarely updated input files for data flows 
 ### interim
 This folder contains intermediate results of data flows mainly used for error flagging & checking 
 ### output
@@ -141,3 +141,15 @@ This folder contains final results of data flows ready for upload to the AWS buc
 This folder contains the files that are uploaded as is to the buckets.
 #### UAT_processing
 This folder contains files that are processed by [alienSpecies]() functions.
+
+## src
+This folder contains the .R scripts that are sourced by the .yaml files in the ./.github/workflows folder as well as the .Rmd files that are sourced by these .R scripts. The scripts that are not sourced by the .yaml workflows include the following:
+* build_docker_environment.Rmd: used to test the alien species portal before merging pull requests with UAT.
+* create_geojsons.R: used once to create required .geojson files.
+_note: scripts that are not discussed here are in the process of being (re)moved. _
+
+###tests
+In the future, this folder will contain files and scripts related to testing parts of the code. Overall, these will be used to verify that all scripts are executed correctly and generate the expected output.
+
+###Vespa velutina management
+This folder contains the .R and .Rmd scripts used in the Vespa velutina workflow.These files are directly or indirectly sourced by the get_vespa_velutina_management.yaml workflow. in the ./.github/workflows/ folder.
