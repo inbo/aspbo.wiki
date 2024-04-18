@@ -42,6 +42,4 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
 1. [automated] _**condition:** files in `./data/output/UAT_processing/Vespa_velutina_shape/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
 
-**After completion of the last step the data is LIVE*with the `main` - branch 
-1. [automated] _**condition:** files in `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
-* and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
