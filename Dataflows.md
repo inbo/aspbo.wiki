@@ -4,7 +4,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
 
 ## Update alien species portal data - general
-### Schedule
+### Trigger
 **Conditional**. This workflow is triggered whenever files `./data/output/UAT_direct/` and/or `./data/output/UAT_processing/` are changed as a result of a pull request. Merging a pull request with the `uat` - branch triggers an upload to the UAT - bucket while merging the `uat` - branch with the `main` - branch triggers an upload to the PROD - bucket. The .yaml files of this workflow contain the `assume role` step, which determines the destination bucket and relevant credentials.
 
 **CAUTION: ONLY THE "UAT" - BRANCH SHOULD BE MERGED (after thorough review) WITH THE "MAIN" - BRANCH !!! **
@@ -28,7 +28,8 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
 ## [Vespa velutina management](https://github.com/inbo/aspbo/blob/8-write-script-to-update-vespa-management-data/.github/workflows/get_vespa_velutina_management.yaml)
-### Schedule
+
+### Trigger
 **Scheduled.** This workflow is triggered at 6am on every Monday. Specifically, _Vespa velutina_ data are imported anew from GBIF and iAsset, after which they are processed to yield the required outputs. Part of these files are then stored in the folder `./data/output/UAT_processing/Vespa_velutina_shape/`, which, in turn, triggers a pull request to merge these files with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads the files from the `./data/output/UAT_processing/` folder (including those in the Vespa_velutina_shape folder) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
 
 ### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
