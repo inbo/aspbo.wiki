@@ -1,5 +1,8 @@
 _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G1NwvxXZdCdrZJKOMSJwTsJ2IPBNc7Xz7_#%7B%22pageId%22%3A%22EEjlXOd4EzVHkLs7nJOk%22%7D)_
 
+## [Overview](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
+![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
+
 ## Update alien species portal data - general
 ### Schedule
 **Conditional**. This workflow is triggered whenever files `./data/output/UAT_direct/` and/or `./data/output/UAT_processing/` are changed as a result of a pull request. Merging a pull request with the `uat` - branch triggers an upload to the UAT - bucket while merging the `uat` - branch with the `main` - branch triggers an upload to the PROD - bucket. The .yaml files of this workflow contain the `assume role` step, which determines the destination bucket and relevant credentials.
@@ -9,8 +12,7 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ### [General overview](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 ![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-upload_files.drawio.png)
 
-### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
-![upload_files drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Dataflows_overview.drawio.png)
+
 
 
 ### Steps
