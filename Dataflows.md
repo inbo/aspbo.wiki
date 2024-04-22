@@ -46,3 +46,23 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 1. [automated] _**condition:** files in `./data/output/UAT_processing/Vespa_velutina_shape/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+
+## Management-prep
+
+### Trigger
+**Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, _Lithobates catesbeianus_ data are imported anew from GBIF, after which they are processed to yield the required outputs. A file containing occurrences without known coordinates is constructed and stored as locations_missing_coords.csv in the folder `./data/interim/. The occurrences with known coordinates are processed and stored in the file Litobathes_catesbeianus.csv in the folder  `./data/output/UAT_direct/`. This triggers a pull request to merge this file with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads all files from the `./data/output/UAT_direct/` folder (including the Litobathes_catesbeianus.csv file) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
+
+### [Detailed flows]()
+
+### Steps
+
+1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads _Lithobates catesbeianus_ occurrence data from GBIF and processes them.
+1. [automated] _**condition:** files in the `./data/output/UAT_direct/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
+1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
+1. [automated] _**condition:** files in `./data/output/UAT_direct/` are changed ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
+1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
+1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
+1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
+1. [automated] _**condition:** files in `./data/output/UAT_direct/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
+
+**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
