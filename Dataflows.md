@@ -88,7 +88,7 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 
 ### Steps
 
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads the eu_concern_species.tsv from the `UAT - bucket` and imports the[List of Invasive Alien Species of Union Concern](https://www.gbif.org/dataset/79d65658-526c-4c78-9d24-1870d67f8439) from GBIF. Both files are compared and when differences exist, the online list is stored as eu_concern_species.tsv in the folder `./data/output/UAT_processing/`
+1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads the eu_concern_species.tsv from the `UAT - bucket` and imports the [List of Invasive Alien Species of Union Concern](https://www.gbif.org/dataset/79d65658-526c-4c78-9d24-1870d67f8439) from GBIF. Both files are compared and when differences exist, the online list is stored as eu_concern_species.tsv in the folder `./data/output/UAT_processing/`
 1. [automated] _**condition:** files in the `./data/output/UAT_processing/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
 1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
 1. [automated] _**condition:** files in `./data/output/UAT_processing/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. The eu_concern_species.tsv in the `UAT - bucket` will be overwritten with the new eu_concern_species.tsv file.
