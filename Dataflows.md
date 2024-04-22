@@ -98,3 +98,23 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 1. [automated] _**condition:** files in `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+
+## get_griis_checklist
+
+### Trigger
+**Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, the 01_get_data_input_checklist_indicators.Rmd from the indicators repo of the trias-project is sourced and run. This script imports the [Global Register of Introduced and Invasive Species - Belgium](https://www.gbif.org/dataset/6d9e952f-948c-4483-9807-575348147c7e) from GBIF and processes it to create the data_input_checklist_indicators.tsv file in the `./data/interim/` folder. This file is subsequently copied to the `./data/output/UAT_processing/` folder, upon which it is deleted in the  `./data/interim/` folder. Moving this file to the `./data/output/UAT_processing/` folder triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads all files from the `./data/output/UAT_processing/` folder (including the data_input_checklist_indicators.tsv file) to the `UAT - bucket`. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered. In addition, the creation of the data_input_checklist_indicators.tsv file in the `./data/output/UAT_processing/` folder triggers the update_indicators_preprocessing workflow (see below).
+
+### Detailed flows
+
+### Steps
+
+1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow imports the [Global Register of Introduced and Invasive Species - Belgium](https://www.gbif.org/dataset/6d9e952f-948c-4483-9807-575348147c7e) from GBIF. And first stores it in the `./data/interim/` folder after which it is moved to the `./data/output/UAT_processing/` folder.
+1. [automated] _**condition:** files in the `./data/output/UAT_processing/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch. At the same time, the creation of a triggers the update_indicators_preprocessing workflow (see below).
+1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
+1. [automated] _**condition:** files in `./data/output/UAT_processing/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
+1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
+1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
+1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
+1. [automated] _**condition:** files in `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
+
+**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
