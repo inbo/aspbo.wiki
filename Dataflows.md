@@ -66,3 +66,15 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 1. [automated] _**condition:** files in `./data/output/UAT_direct/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
 
 **After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+
+## get_muskratdata
+
+### Trigger
+**Scheduled.** This workflow is triggered at 00h00 on every Monday. Specifically, _Ondatra zibethicus_ data are imported anew from GBIF, after which they are processed to yield the required outputs. A file containing these processed occurrence data is constructed and stored as Ondatra_zibethicus.csv in the folder `./data/output/UAT_direct/`. This triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads all files from the `./data/output/UAT_direct/` folder (including the Ondatra_zibethicus.csv file) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
+
+### Detailed flows
+
+### Steps
+
+1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads _Ondatra zibethicus_ occurrence data from GBIF and processes them.
+1. Further steps are equal to those described under management-prep
