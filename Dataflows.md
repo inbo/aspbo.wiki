@@ -52,7 +52,7 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 ### Trigger
 **Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, _Lithobates catesbeianus_ data are imported anew from GBIF, after which they are processed to yield the required outputs. A file containing occurrences without known coordinates is constructed and stored as locations_missing_coords.csv in the folder `./data/interim/`. The occurrences with known coordinates are processed and stored in the file Litobathes_catesbeianus.csv in the folder  `./data/output/UAT_direct/`. This triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads all files from the `./data/output/UAT_direct/` folder (including the Litobathes_catesbeianus.csv file) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
 
-### [Detailed flows]()
+### Detailed flows
 
 ### Steps
 
