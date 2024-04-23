@@ -34,18 +34,6 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 
 ### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 ![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
-### Steps
-_Note that step numbers do not correspond to the numbers on the diagram._
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads data from GBIF and iAsset and processes them.
-1. [automated] _**condition:** files in the `./data/output/UAT_processing/Vespa_velutina_shape/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
-1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
-1. [automated] _**condition:** files in `./data/output/UAT_processing/Vespa_velutina_shape/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
-1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
-1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
-1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
-1. [automated] _**condition:** files in `./data/output/UAT_processing/Vespa_velutina_shape/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
-
-**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
 ## Management-prep
 
@@ -54,18 +42,6 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 
 ### Detailed flows
 
-### Steps
-
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads _Lithobates catesbeianus_ occurrence data from GBIF and processes them.
-1. [automated] _**condition:** files in the `./data/output/UAT_direct/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
-1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
-1. [automated] _**condition:** files in `./data/output/UAT_direct/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
-1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
-1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
-1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
-1. [automated] _**condition:** files in `./data/output/UAT_direct/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
-
-**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
 ## get_muskratdata
 
@@ -74,10 +50,6 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 
 ### Detailed flows
 
-### Steps
-
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads _Ondatra zibethicus_ occurrence data from GBIF and processes them.
-1. Further steps are equal to those described under management-prep
 
 ## update_eu_concern_list
 
@@ -86,18 +58,6 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 
 ### Detailed flows
 
-### Steps
-
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow downloads the eu_concern_species.tsv from the `UAT - bucket` and imports the [List of Invasive Alien Species of Union Concern](https://www.gbif.org/dataset/79d65658-526c-4c78-9d24-1870d67f8439) from GBIF. Both files are compared and when differences exist, the online list is stored as eu_concern_species.tsv in the folder `./data/output/UAT_processing/`
-1. [automated] _**condition:** files in the `./data/output/UAT_processing/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch 
-1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
-1. [automated] _**condition:** files in `./data/output/UAT_processing/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. The eu_concern_species.tsv in the `UAT - bucket` will be overwritten with the new eu_concern_species.tsv file.
-1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
-1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
-1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
-1. [automated] _**condition:** files in `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
-
-**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
 
 ## get_griis_checklist
 
@@ -108,15 +68,11 @@ _Note that step numbers do not correspond to the numbers on the diagram._
 
 ### Detailed flows
 
-### Steps
+## update_indicators_preprocessing
 
-1. [automated] _**scheduled:** a CRON schedule was triggered ->_ a data update workflow is run using github actions. This workflow imports the [Global Register of Introduced and Invasive Species - Belgium](https://www.gbif.org/dataset/6d9e952f-948c-4483-9807-575348147c7e) from GBIF. And first stores it in the `./data/interim/` folder after which it is moved to the `./data/output/UAT_processing/` folder.
-1. [automated] _**condition:** files in the `./data/output/UAT_processing/` folder on the workflow branch have changed ->_ the data update workflow creates a pull request to the `uat` - branch. At the same time, the creation of a triggers the update_indicators_preprocessing workflow (see below).
-1. [manual] the pull request is reviewed, approved & merged with the `uat` - branch
-1. [automated] _**condition:** files in `./data/output/UAT_processing/` are changed on the `uat` - branch ->_ the resp. upload workflow(s) are triggered to upload files to the `UAT - bucket`. 
-1. [manual] [exoten-uat.inbo.be](https://exoten-uat.inbo.be/) is thoroughly inspected.
-1. [manual] a pull request is created from the `uat` - branch to the `main` - branch
-1. [manual] the pull request is reviewed, approved & merged with the `main` - branch 
-1. [automated] _**condition:** files in `./data/output/UAT_processing/` on the `main` - branch have changed ->_ the resp. upload workflow(s) are triggered to upload files to the `PROD - bucket`. 
+### Trigger
+**Scheduled.** This workflow is triggered when the data_input_checklist_indicators.tsv file changes in the `./data/ouput/UAT_processing/` folder changes. Specifically, the 05_occurrence_indicators_preprocessing.Rmd is sourced and run. This script calls upon Connect_to_Bucket.R and imports the [occurrence cube of alien taxa listed by the Global Register of Introduced and Invasive Species - Belgium (GRIIS) and limited to occurrences in Belgium](https://zenodo.org/records/10527772) and saves it as  be_alientaxa_cube.csv in the `./data/output/UAT_processing/` folder. This triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads the files from the `./data/output/UAT_processing/` folder (including the be_alientaxa_cube.csv file) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered. 
+Next to this, the 05_occurrence_indicators_preprocessing.Rmd script downloads the [occurrence cube of all classes found in Belgium](https://zenodo.org/records/10527772) as be_classes_cube.csv. This file contains occurrence data of non alien species in Belgium grouped at class level and these data are used to assess sampling effort bias in be_alientaxa_cube.csv.  This file is processed further and coordinates with corrupted eea_cell_code entries are stored as corrupt_bl_eea_cell_codes.csv in the `./data/interim/` folder. Furthermore, the intersect_EEA_ref_grid_protected_areas.tsv file is downloaded from the `/data/interim/` folder on the main branch of the trias-project/indicators repo and stored in the folder `/data/interim/`. Info from this file (whether the grid cell intersects any of the Natura2000 Belgian protected areas) is added to the be_alientaxa_cube and be_classes_cube datasets. Next, the taxa in the data_input_checklist_indicators.tsv file which are not present in  the be_alientaxa_cube dataset are stored in the file alien_taxa_without_occs.tsv in the `./data/output/` folder while those that display a first introduction date before 1950 are stored in the file`taxa_introduced_in_BE_before_1950.tsv` in the `data/output` folder. Finally, the taxonomic info in the be_alientaca_cube dataset is stored separately as timeseries_taxonomic_info.tsv in the folder `/data/interim/`.
 
-**After completion of the last step the data is LIVE** and can be consulted on [exoten.inbo.be](https://exoten.inbo.be/)
+
+### Detailed flows
