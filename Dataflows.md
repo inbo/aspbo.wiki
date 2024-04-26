@@ -35,6 +35,13 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 ![aspbo_flows-Vespa velutina management drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-Vespa%20velutina%20management.drawio.png)
 
+## get_oxyura_jamaicensis_management
+
+### Trigger
+**Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, a [sampling event dataset on the invasive species _Oxyura jamaicensis_ (ruddy duck) in Flanders](https://www.gbif.org/dataset/7522721f-4d97-4984-8231-c9e061ef46df) is imported from GBIF, containing information on 98 sampling events in Flanders that validated the occurrence of ruddy duck. These data are further processed to create a dataset containing, among others, for each sampling event (indicated with a unique GBIF_ID) the number of observed adults, the gender of observed adults (for younger individuals, juvenile or pulli is indicated in this column), and a count related to the gender column, indicating the number of males, females, juveniles etc. that were observed during each sampling event. This dataset is stored as `Oxyura_jamaicensis.csv` in the folder  `./data/output/UAT_direct/`. This triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, a conditonal workflow is triggered that uploads all files from the `./data/output/UAT_direct/` folder (including the `Oxyura_jamaicensis.csv` file) to the UAT-bucket. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered.
+
+### Detailed flows
+
 ## Management-prep
 
 ### Trigger
