@@ -138,7 +138,11 @@ This folder contains intermediate results of data flows mainly used for error fl
 ### output
 This folder contains final results of data flows ready for upload to the AWS buckets of the alien species portal.
 #### UAT_direct
-This folder contains the files that are uploaded as is to the buckets.
+This folder contains the files that are uploaded as is to the buckets. These include datasets of the following invasive species: _Oxyura jamaicensis_, _Lithobates catesbeianus_, and _Ondatra zibethicus_. In addition, 3 translation files are stored here:
+* **translations.csv** (columns: ID, title and description). Used for records that need to tie a description to the translated title (_e.g._ graphs in app).
+* **translations_simple.csv** (columns: ID and title). Simple translations in 3 languages, which don't need a description (_e.g._ labels/choice options in app).
+* **translations_regions.csv** (columns: ID and title). Translations of geographical regions (_e.g._ municipalities). Note that in this case translations are not required for all 3 languages. If a translation is missing, the dutch translation is taken automatically. A function has been created which can create this file based on all regions used in the app [for reference](https://github.com/inbo/alien-species-portal/blob/fix_v1.1.0/alienSpecies/R/data_create.R#L543).
+
 #### UAT_processing
 This folder contains files that are processed by [alienSpecies]() functions.
 
