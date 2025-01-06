@@ -109,7 +109,8 @@ This job uses the queries populated in the previous job to download the cubes fo
 3. Compile cubes
 This job uses the rank cubes downloaded in the previous job and combines them into the `be_alientaxa_cube`. The resulting file is uploaded as an artifact for use by the `cube_preprocessing` - flow (see below)
 
-### Flow charts
+### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_occ_cube.drawio.png)
+![aspbo_flows-get_occ_cube.drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_occ_cube.drawio.png)
 
 ## cube_preprocessing
 ### Trigger
@@ -119,5 +120,5 @@ This job uses the rank cubes downloaded in the previous job and combines them in
 `cube_preprocessing.Rmd` is sourced and run. 
 The `be_alientaxa_cube` is joined to gridcells which contains information about, whether the grid cell intersects any of the Natura2000 Belgian protected areas and which commune, province and region contains most of the gridcell. This file is immediately stored on the S3 bucket, for this the script calls upon Connect_to_Bucket.R. The be_alientaxa_cube is processed further and coordinates with corrupted eea_cell_code entries are stored as corrupt_bl_eea_cell_codes.csv in the `./data/interim/` folder.  Next, the taxa in the data_input_checklist_indicators.tsv file which are not present in the be_alientaxa_cube dataset are stored in the file alien_taxa_without_occs.tsv in the `./data/output/` folder while those that have a last observation date before 1950 are stored in the file`taxa_last_observed_in_BE_before_1950.tsv` in the `./data/output` folder. The be_alientaxa_cube is finally reshaped into a continuous time series grouped by taxa, gridcell & year.  
 
-#### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist%20%2B%20upload_indicators_preprocessing.drawio.png)
-![aspbo_flows-get_griss_checklist + upload_indicators_prerpocessing drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
+### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_occ_cube.drawio.png)
+![aspbo_flows-get_occ_cube.drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_occ_cube.drawio.png)
