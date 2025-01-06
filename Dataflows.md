@@ -70,16 +70,23 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ![aspbo_flows-update_eu_concern_list drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-update_eu_concern_list.drawio.png)
 
 
-## 
-### get_griis_checklist
+## get_griis_checklist
 
-#### Trigger
+### Trigger
 **Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, the 01_get_data_input_checklist_indicators.Rmd from the indicators repo of the trias-project is sourced and run. This script imports the [Global Register of Introduced and Invasive Species - Belgium](https://www.gbif.org/dataset/6d9e952f-948c-4483-9807-575348147c7e) from GBIF and processes it to create the data_input_checklist_indicators.tsv file in the `./data/interim/` folder. This file is subsequently copied to the `./data/output/UAT_processing/` folder, upon which it is deleted in the  `./data/interim/` folder. Moving this file to the `./data/output/UAT_processing/` folder triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, TWO conditonal workflows are triggered: 
 * the upload_files processing workflow uploads all files from the `./data/output/UAT_processing/` folder (including the data_input_checklist_indicators.tsv file) to the `UAT - bucket`. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered. 
 * the cube_preprocessing workflow (see below).
 
-#### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
+### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
 ![aspbo_flows-get_griss_checklist + cube_preprocessing drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
+
+### get_occ_cube
+#### Trigger
+**Scheduled** or **Conditional**. This workflow is trigger every 1st Monday of the month or whenever ./data/interim/data_input_checklist_indicators.tsv was changed due to pull request. 
+
+#### Data flow
+
+#### Flow charts
 
 ### cube_preprocessing
 
