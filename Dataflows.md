@@ -102,11 +102,17 @@ The 01_get_data_input_checklist_indicators.Rmd from the indicators repo of the t
 
 ### Description
 This workflow consists of 3 separate jobs, which start upon completion of the previous one, namely:
+
 1. Build queries
+
 This job uses a template query for each rank (subspecies, forms & varieties, species, genus or family) and fills it with the corresponding gbif keys (taxon-, species-, genus- or familykey). The resulting queries are uploaded as artifacts for further use. 
+
 2. Download cubes
+
 This job uses the queries populated in the previous job to download the cubes for each rank. Downloads are handled by [rgbif::occ_download_sql()](https://docs.ropensci.org/rgbif/articles/gbif_sql_downloads.html). These downloads are triggered in parallel (staggered to not exceed 3 active downloads). The resulting rank cubes are uploaded as artifacts for further use.
+
 3. Compile cubes
+
 This job uses the rank cubes downloaded in the previous job and combines them into the `be_alientaxa_cube`. The resulting file is uploaded as an artifact for use by the `cube_preprocessing` - flow (see below)
 
 ### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_occ_cube.drawio.png)
