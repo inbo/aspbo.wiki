@@ -70,22 +70,23 @@ _All dataflows can be edited at [aspbo_flows.drawio](https://app.diagrams.net/#G
 ![aspbo_flows-update_eu_concern_list drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-update_eu_concern_list.drawio.png)
 
 
-## get_griis_checklist
+## 
+### get_griis_checklist
 
-### Trigger
+#### Trigger
 **Scheduled.** This workflow is triggered at 00h00 on the first day of each month. Specifically, the 01_get_data_input_checklist_indicators.Rmd from the indicators repo of the trias-project is sourced and run. This script imports the [Global Register of Introduced and Invasive Species - Belgium](https://www.gbif.org/dataset/6d9e952f-948c-4483-9807-575348147c7e) from GBIF and processes it to create the data_input_checklist_indicators.tsv file in the `./data/interim/` folder. This file is subsequently copied to the `./data/output/UAT_processing/` folder, upon which it is deleted in the  `./data/interim/` folder. Moving this file to the `./data/output/UAT_processing/` folder triggers a pull request to merge this folder with the `uat` - branch. Upon manual approval and subsequent merging of this pull request with the  `uat` - branch, TWO conditonal workflows are triggered: 
 * the upload_files processing workflow uploads all files from the `./data/output/UAT_processing/` folder (including the data_input_checklist_indicators.tsv file) to the `UAT - bucket`. In case the `uat` - branch is merged with the `main` - branch an upload to the PROD - bucket is triggered. 
 * the cube_preprocessing workflow (see below).
 
-### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
+#### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
 ![aspbo_flows-get_griss_checklist + cube_preprocessing drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
 
-## cube_preprocessing
+### cube_preprocessing
 
-### Trigger
+#### Trigger
 **Scheduled.** This workflow is triggered when the data_input_checklist_indicators.tsv file in the `./data/ouput/UAT_processing/` folder changes. Specifically, the cube_preprocessing.Rmd is sourced and run. This script calls upon Connect_to_Bucket.R and imports the [occurrence cube of alien taxa listed by the Global Register of Introduced and Invasive Species - Belgium (GRIIS)](https://zenodo.org/records/10527772). Commune and province data are then added to the be_alien_taxa cube file and this file is immediately stored on the S3 bucket.
 Next to this, the cube_preprocessing.Rmd script downloads the [occurrence cube of all classes found in Belgium](https://zenodo.org/records/10527772) as be_classes_cube.csv. This file contains occurrence data of non alien species in Belgium grouped at class level and these data are used to assess sampling effort bias in be_alientaxa_cube.csv.  This file is processed further and coordinates with corrupted eea_cell_code entries are stored as corrupt_bl_eea_cell_codes.csv in the `./data/interim/` folder. Furthermore, the intersect_EEA_ref_grid_protected_areas.tsv file is downloaded from the `/data/interim/` folder on the main branch of the trias-project/indicators repo and stored in the folder `./data/interim/`. Info from this file (whether the grid cell intersects any of the Natura2000 Belgian protected areas) is added to the be_alientaxa_cube and be_classes_cube datasets. Next, the taxa in the data_input_checklist_indicators.tsv file which are not present in the be_alientaxa_cube dataset are stored in the file alien_taxa_without_occs.tsv in the `./data/output/` folder while those that display a last introduction date before 1950 are stored in the file`taxa_last_observed_in_BE_before_1950.tsv` in the `./data/output` folder. Finally, the taxonomic info in the be_alientaca_cube dataset is stored separately as timeseries_taxonomic_info.tsv in the folder `./data/interim/`.
 
 
-### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist%20%2B%20upload_indicators_preprocessing.drawio.png)
+#### [Detailed flows](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist%20%2B%20upload_indicators_preprocessing.drawio.png)
 ![aspbo_flows-get_griss_checklist + upload_indicators_prerpocessing drawio](https://github.com/inbo/aspbo/blob/uat/docs/aspbo_flows-get_griis_checklist_upload_indicators_preprocessing.drawio.png)
