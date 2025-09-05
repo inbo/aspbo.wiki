@@ -12,6 +12,8 @@ Translations are stored across different files:
 
 Any change to these files **triggers automatic processing** by a GitHub Action.  
 
+⚠️☠️ Do <b><i><u>NOT</b></i></u> change the `translation_<language>.csv` files in `./UAT_direct/translations/` directly as they will be overwritten by the processing workflow ☠️⚠️ 
+
 ---
 
 ## ✅ Steps to Edit
