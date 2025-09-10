@@ -121,7 +121,7 @@ Follow these steps depending on your case:
 ### 2. What do you want to change?  
 
 - 📚 The rules and text of Generic links pages → go to [generic_links](#3--generic_links)  
-- 📘 Anything concerning a Custom links page → go to [custom_links](#-custom_links)
+- 📘 Anything concerning a Custom links page → go to [custom_links](#4--custom_links)
 
 ---
 
