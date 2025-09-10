@@ -97,7 +97,7 @@ Steps:
 # 📝 Edit links pages
 
 ## 💡Rationale
-Every species has a links page with relevant links. The links are either [Generic](#-generic_links) (The large bulk of species) or [Custom](#-custom_links) (Some select species). The way these links pages are edited depends on the type.   
+Every species has a links page with relevant links. The links are either [Generic](#3--generic_links) (The large bulk of species) or [Custom](#-custom_links) (Some select species). The way these links pages are edited depends on the type.   
 
 ---
 
@@ -118,7 +118,7 @@ Follow these steps depending on your case:
 
 ### 2. What do you want to change?  
 
-- 📚 The rules and text of Generic links pages → go to [Step 4](#-generic_links)  
+- 📚 The rules and text of Generic links pages → go to [Step 4](#3--generic_links)  
 - 📘 Anything concerning a Custom links page → go to [Step x](#-custom_links)
 
 ---
@@ -129,17 +129,17 @@ Follow these steps depending on your case:
 
 Depending on what specifically you want to change you'll have to take different steps
 
-- 🇳🇱 articles → go to [Step 5](#-NL_article)
-- 🇳🇱 geographic annotations → go to [Step 16](#-NL_geographic)
-- 📖 general text → go to [Step 21](21-general_text)
-- 🔨 general rules (🇬🇧 & 🇫🇷 articles, urls, select species urls (ea faunabeheer page)) → go to [Step 25](#-general_rules)
+- 🇳🇱 articles → go to [Step 5](#31--NL_article)
+- 🇳🇱 geographic annotations → go to [Step 16](#32--NL_geographic)
+- 📖 general text → go to [Step 21](#33--general_text)
+- 🔨 general rules (🇬🇧 & 🇫🇷 articles, urls, select species urls (ea faunabeheer page)) → go to [Step 25](#34--general_rules)
 
 #### 3.1 🇳🇱 NL_article
 
 5. Open `review_nl_htmls.R`
 6. Click `run app`
-- Edit/check the article of a specific species → go to [Step 7](#-NL_article_specific)
-- Edit/check the article of several species → go to [Step 13](#-NL_article_several)
+- Edit/check the article of a specific species → go to [Step 7](#311-NL_article_specific)
+- Edit/check the article of several species → go to [Step 13](#312-NL_article_several)
 
 ##### 3.1.1 NL_article_specific
 
@@ -154,7 +154,7 @@ Depending on what specifically you want to change you'll have to take different 
 
 13. Use the `ok`, `de`, `het` & `skip` buttons at the bottom to Check/Edit the articles
 14. Click `Save Lists` to save changes
-15. Commit → Push → go to [Step 30](#-generic_links_final)
+15. Commit → Push → go to [Step 30](#35-generic_links_final)
 
 #### 3.2 🇳🇱 NL_geographic
 
@@ -162,14 +162,14 @@ Depending on what specifically you want to change you'll have to take different 
 17. Goto line 137 
 18. Check/Edit the `geo_words` list to improve capitalisation of geographic annotations
 19. Save the changes
-20. Commit → Push → go to [Step 30](#-generic_links_final)
+20. Commit → Push → go to [Step 30](#35-generic_links_final)
 
 #### 3.3 📖 general_text
 
 21. Open `./data/input/links_template.txt` using notepad++ or similar
 22. Check/Edit the template 
 23. Save the changes
-24. Commit → Push → go to [Step 30](#-generic_links_final)
+24. Commit → Push → go to [Step 30](#35-generic_links_final)
 
 #### 3.4 🔨 general_rules
 
@@ -177,7 +177,7 @@ Depending on what specifically you want to change you'll have to take different 
 26. Goto line 97
 27. Check/Edit the rules
 28. Save the changes
-29. Commit → Push → go to [Step 30](#-generic_links_final)
+29. Commit → Push → go to [Step 30](#35-generic_links_final)
 
 ---
 
