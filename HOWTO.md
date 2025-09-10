@@ -202,9 +202,9 @@ Depending on what specifically you want to change you'll have to take different 
 
 ### 4. 📘 Custom_links
 
-- The species doesn't yet have a links page (generic nor custom) → go to [create custom links page](#41--create_custom_links_page)  
-- The species has a generic links page → go to [upgrade links page](#42--upgrade_generic_links_page)
-- The species has a custom links page → go to [edit custom links page](#43--edit_custom_links_page)
+- The species doesn't yet have a links page (generic nor custom) → go to [create custom links page](#41-create_custom_links_page)  
+- The species has a generic links page → go to [upgrade links page](#42-upgrade_generic_links_page)
+- The species has a custom links page → go to [edit custom links page](#43-edit_custom_links_page)
 
 #### 4.1. create_custom_links_page
 
