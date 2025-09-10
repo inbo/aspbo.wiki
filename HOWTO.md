@@ -97,7 +97,7 @@ Steps:
 # 📝 Edit links pages
 
 ## 💡Rationale
-Every species has a links page with relevant links. The links are either [Generic](#3--generic_links) (The large bulk of species) or [Custom](#-custom_links) (Some select species). The way these links pages are edited depends on the type.   
+Every species has a links page with relevant links. The links are either [Generic](#3--generic_links) (The large bulk of species) or [Custom](#4--custom_links) (Some select species). The way these links pages are edited depends on the type.   
 
 ---
 
@@ -112,20 +112,20 @@ Follow these steps depending on your case:
 3. Switch to your new branch
 
 **Subsequent edits on same branch**
-- Fetch & pull latest updates
+1. → 3. Fetch & pull latest updates
+
+4. Open `aspbo.rproj` in RStudio
 
 --- 
 
 ### 2. What do you want to change?  
 
-- 📚 The rules and text of Generic links pages → go to [Step 4](#3--generic_links)  
-- 📘 Anything concerning a Custom links page → go to [Step x](#-custom_links)
+- 📚 The rules and text of Generic links pages → go to [generic_links](#3--generic_links)  
+- 📘 Anything concerning a Custom links page → go to [custom_links](#-custom_links)
 
 ---
 
 ### 3. 📚 generic_links
-
-4. Open `aspbo.rproj` in RStudio
 
 Depending on what specifically you want to change you'll have to take different steps
 
@@ -197,3 +197,65 @@ Depending on what specifically you want to change you'll have to take different 
 33. Click `run all`
 34. Commit → Push changes
 35. Create a PR with @soriadelva & @sanderdevisscher as reviewers
+
+---
+
+### 4. 📘 Custom_links
+
+- The species doesn't yet have a links page (generic nor custom) → go to [create custom links page](#41--create_custom_links_page)  
+- The species has a generic links page → go to [upgrade links page](#42--upgrade_generic_links_page)
+- The species has a custom links page → go to [edit custom links page](#43--edit_custom_links_page)
+
+#### 4.1. create_custom_links_page
+
+36. create a new .Rmd file named `<gbiftaxonkey>.Rmd` in `./HTML_pages/Rmd_files/`
+37. add the following `yaml` & `html` code:
+
+```
+---
+title: <gbiftaxonkey>
+output: html_fragment
+params:
+  language: "fr"
+---
+<style>
+h1.title {
+display: none;
+}
+</style>
+```
+
+38. add & populate the following chuncks:
+
+| chunckname & settings | content |
+|---|---|
+| setup, include=FALSE | knitr::opts_chunck$set(echo = TRUE) |
+| sharedinfo, echo=FALSE | - non language dependant URLs <br>- styling<br>- images  |
+| nl_chunck, eval=params$language=="nl", results="asis", echo=FALSE | dutch links text |
+| en_chunck, eval=params$language=="en", results="asis", echo=FALSE | english links text |
+| fr_chunck, eval=params$language=="fr", results="asis", echo=FALSE | french links text |
+
+39. save the changes
+40. Commit → Push → go to [Step 50](#44-custom_links_final)
+
+#### 4.2. upgrade_generic_links_page
+
+41. Lookup `<gbiftaxonkey>.Rmd` in `./HTML_pages/Rmd_files/generic_links_pages/`
+42. Cut & paste file into `./HTML_pages/Rmd_files/`
+43. Open file & edit content
+44. save the changes
+45. Commit → Push → go to [Step 50](#44-custom_links_final)
+
+#### 4.3. edit_custom_links_page
+
+46. Open `<gbiftaxonkey>.Rmd` in `./HTML_pages/Rmd_files/` 
+47. edit the file content
+48. save the changes
+49. Commit → Push → go to [Step 50](#44-custom_links_final)
+
+#### 4.4. custom_links_final
+
+50. Open or source `./HTML_pages/Render_single_HTML.R`
+51. Run `render_single_html("./HTML_pages/Rmd_files/<gbiftaxonkey>.Rmd", "../HTML/")`
+52. Commit → Push
+53. Create a PR with @soriadelva & @sanderdevisscher as reviewers
